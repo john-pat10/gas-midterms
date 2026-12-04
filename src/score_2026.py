@@ -46,10 +46,10 @@ def main() -> None:
         "predicted_rep_seats": seats["rep_seats"],
         "seats_inside_80pct_interval": bool(seats["rep_seats_lo80"] <= r["rep_seats"] <= seats["rep_seats_hi80"]),
         "models": scored,
-        "gas_helped": abs(scored["B_gas_plus_approval"]["error"]) < abs(scored["A_approval_only"]["error"]),
+        "gas_helped": bool(abs(scored["B_gas_plus_approval"]["error"]) < abs(scored["A_approval_only"]["error"])),
     }
-    (REPORTS / "score_2026.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print(json.dumps(out, indent=2))
+    (REPORTS / "score_2026.json").write_text(json.dumps(out, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)), encoding="utf-8")
+    print(json.dumps(out, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 
 if __name__ == "__main__":

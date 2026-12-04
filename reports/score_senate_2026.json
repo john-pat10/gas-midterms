@@ -1,0 +1,95 @@
+{
+  "races_called": 35,
+  "models": {
+    "A_approval_only": {
+      "correct_calls": "28/35",
+      "brier_score": 0.12798177142857142,
+      "misses": [
+        {
+          "state": "AK",
+          "winner": "D",
+          "p_rep_win": 0.698
+        },
+        {
+          "state": "IA",
+          "winner": "D",
+          "p_rep_win": 0.692
+        },
+        {
+          "state": "KS",
+          "winner": "D",
+          "p_rep_win": 0.782
+        },
+        {
+          "state": "MS",
+          "winner": "D",
+          "p_rep_win": 0.919
+        },
+        {
+          "state": "OH",
+          "winner": "D",
+          "p_rep_win": 0.62
+        },
+        {
+          "state": "SC",
+          "winner": "D",
+          "p_rep_win": 0.822
+        },
+        {
+          "state": "TX",
+          "winner": "D",
+          "p_rep_win": 0.702
+        }
+      ],
+      "mean_share_error": -4.392580645161291,
+      "actual_rep_seats": 44,
+      "predicted_rep_seats": 50,
+      "inside_80pct_interval": false
+    },
+    "B_gas_plus_approval": {
+      "correct_calls": "28/35",
+      "brier_score": 0.14164334285714286,
+      "misses": [
+        {
+          "state": "AK",
+          "winner": "D",
+          "p_rep_win": 0.742
+        },
+        {
+          "state": "IA",
+          "winner": "D",
+          "p_rep_win": 0.737
+        },
+        {
+          "state": "KS",
+          "winner": "D",
+          "p_rep_win": 0.821
+        },
+        {
+          "state": "MS",
+          "winner": "D",
+          "p_rep_win": 0.937
+        },
+        {
+          "state": "OH",
+          "winner": "D",
+          "p_rep_win": 0.67
+        },
+        {
+          "state": "SC",
+          "winner": "D",
+          "p_rep_win": 0.855
+        },
+        {
+          "state": "TX",
+          "winner": "D",
+          "p_rep_win": 0.746
+        }
+      ],
+      "mean_share_error": -5.070322580645161,
+      "actual_rep_seats": 44,
+      "predicted_rep_seats": 51,
+      "inside_80pct_interval": false
+    }
+  }
+}

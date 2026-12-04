@@ -100,6 +100,64 @@ entered from pre-election knowledge and should be checked against official sourc
 `src/score_2026_senate.py` scores the forecast race by race once results are entered in
 `data/manual/senate_results_2026.csv`.
 
+## 2026 results
+
+**Short version:** Democrats won the House and the Senate, and the swing was about twice what our models predicted. The *direction* was right, but the size was badly underestimated. Adding gas prices did **not** help.
+
+**Not final.** Everything below uses *unofficial* numbers, mainly the Wikipedia pages for the [House](https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections) and [Senate](https://en.wikipedia.org/wiki/2026_United_States_Senate_elections) elections (read Dec 3-4, 2026). House results were "declared 99.5%" with 2 seats (LA-05, LA-06) still in runoffs. Nothing here is certified by state officials. I could not reach the Cook Political Report tracker (HTTP 403), AP, or any secretary of state site, so the vote totals are unverified and sources disagreed by up to ~0.2% on some vote totals. Per-race Senate percentages were not checked against certified state results. Re-run `src/score_2026.py` and `src/score_2026_senate.py` once certified numbers exist. The score scripts' output is in `reports/score_2026.json` and `reports/score_senate_2026.json`.
+
+### House (locked forecast vs. unofficial result)
+
+Actual: Republicans 42.8% of the two-party national vote (50,285,925 R vs 67,209,480 D), a swing of **-8.3 points** from 2024 (51.1%). Seats: 173 R, 260 D, 2 pending.
+
+| | Predicted | Actual | Inside 80% interval? |
+|---|---|---|---|
+| Rep. seats (both models share one seat forecast) | 183 (range 156-210) | 173 (+ up to 2 pending) | Yes |
+| National swing, Model A (approval only) | -4.0 | -8.3 (miss by 4.3) | No (range -6.8 to -1.1) |
+| National swing, Model B (gas + approval) | -3.3 | -8.3 (miss by 5.0) | No (range -5.9 to -0.7) |
+
+The seat forecast landed inside its range only because that range is very wide (about 55 seats).
+
+### Senate (35 races, unofficial results)
+
+| | Model A (approval) | Model B (gas + approval) |
+|---|---|---|
+| Predicted R seats (median) | 50 | 51 |
+| Actual R seats | 44 | 44 |
+| Inside 80% range? | No | No |
+| Predicted control | R kept control (60%) | R kept control (70%) |
+| Actual control | Democrats | Democrats |
+| Correct race calls | 28/35 | 28/35 |
+| Brier score (0 = perfect, 0.25 = coin flip) | 0.128 | 0.142 |
+| Average miss in R vote share | 4.4 pts too Republican | 5.1 pts too Republican |
+
+Both models called the **wrong control** of the Senate.
+
+### Did adding gas help?
+
+No. Model A (approval only) was closer on the House swing (4.3 vs 5.0 points off), the Senate Brier score (0.128 vs 0.142), and the Senate vote share (4.4 vs 5.1 points off). Model B was also more confident and so more wrong. With one election this is not strong evidence either way, since both missed by a lot, but gas did not rescue the forecast. Note that the models only measured gas as a price change; they could not capture things like a war or other shocks that coverage tied to high gas prices.
+
+### Missed Senate races
+
+Both models missed the same 7 races, all Democratic wins the model had as Republican favorites: **Alaska, Iowa, Kansas, Mississippi, Ohio, South Carolina, Texas.** Mississippi (model gave Republicans 92-94%) and South Carolina (82-86%) were the worst misses. Likely reasons:
+
+- **The approval rating was outside the data.** Approval near 38% is below every historical observation the models were fit on, so the forecast extrapolated and probably understated the effect.
+- **Candidate effects were ignored.** The model used only the 2024 presidential vote plus a 5-point random state error. It did not know who was running. Strong candidates (e.g. Sherrod Brown in Ohio, Mary Peltola in Alaska, Roy Cooper in North Carolina) and weak or scandal-hit ones were all treated alike.
+- **Misses were all in one direction.** That points to the shared national swing being too small, not to random state noise.
+- **Only about 10 historical midterms** feed the models, so the intervals were too narrow to begin with.
+
+The races with independent challengers (ID, MT, NE, SD) have no two-party share in the results file, since the main opponent was not a Democrat.
+
+### 2024 input check
+
+I compared the 2024 Trump/Harris percentages in `data/manual/senate_2026_races.csv` to the state results on the [Wikipedia 2024 election page](https://en.wikipedia.org/wiki/2024_United_States_presidential_election). **No state differed by more than 0.3 points.** That page is itself not an official source; I did not check state certified results.
+
+### Still uncertain
+
+- House: 2 seats in Louisiana pending; vote totals not certified and may shift slightly.
+- Senate: all winners are as reported by Wikipedia; close races such as Mississippi (49.4 D vs 48.5 R) and Louisiana (50.9 R vs 49.1 D) could still change in recounts or canvass. Percentages are not certified.
+- The `src/score_2026.py` script was lightly patched (boolean/JSON conversion) because it crashed when saving its output; the scoring logic is unchanged and the forecast files were not touched.
+
 ## Interactive dashboard
 
 `dashboard/index.html` is a single self-contained file. Open it in a browser, or

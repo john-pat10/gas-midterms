@@ -1,0 +1,25 @@
+{
+  "as_of": "2026-12-03",
+  "source": "Wikipedia 2026 US House elections page (declared 99.5% as of 2026-12-03 7:20pm EST) - UNOFFICIAL not certified",
+  "pct_counted_note": "2 seats (LA-05, LA-06) pending runoff; seat counts are declared/AP-style calls; vote totals unofficial. Cook tracker page was blocked (403).",
+  "actual_rep_share": 42.79820559791253,
+  "actual_swing": -8.271562406450848,
+  "rep_seats_won": 173,
+  "dem_seats_won": 260,
+  "seats_uncalled": 2,
+  "predicted_rep_seats": 183.0225714285714,
+  "seats_inside_80pct_interval": true,
+  "models": {
+    "A_approval_only": {
+      "predicted_swing": -3.9814950612265285,
+      "error": -4.290067345224319,
+      "inside_80pct_interval": false
+    },
+    "B_gas_plus_approval": {
+      "predicted_swing": -3.303485835619715,
+      "error": -4.9680765708311325,
+      "inside_80pct_interval": false
+    }
+  },
+  "gas_helped": false
+}
